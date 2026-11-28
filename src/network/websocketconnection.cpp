@@ -7,7 +7,7 @@
 #include <QUrl>
 
 WebSocketConnection::WebSocketConnection(AOApplication *ao_app, QObject *parent)
-    : QObject(parent)
+    : NetConnection(parent)
     , ao_app(ao_app)
     , m_socket(new QWebSocket(QString(), QWebSocketProtocol::VersionLatest, this))
     , m_last_state(QAbstractSocket::UnconnectedState)
