@@ -1,34 +1,25 @@
 #pragma once
 
-#include "aopacket.h"
-#include "serverinfo.h"
+#include "netconnection.h"
 
-#include <QObject>
 #include <QWebSocket>
 
 class AOApplication;
 
-class WebSocketConnection : public QObject
+class WebSocketConnection : public NetConnection
 {
   Q_OBJECT
 
 public:
   explicit WebSocketConnection(AOApplication *ao_app, QObject *parent = nullptr);
-  virtual ~WebSocketConnection();
+  ~WebSocketConnection() override;
 
-  bool isConnected();
+  bool isConnected() override;
 
-  void connectToServer(const ServerInfo &server);
-  void disconnectFromServer();
+  void connectToServer(const ServerInfo &server) override;
+  void disconnectFromServer() override;
 
-  void sendPacket(AOPacket packet);
-
-Q_SIGNALS:
-  void connectedToServer();
-  void disconnectedFromServer();
-  void errorOccurred(QString error);
-
-  void receivedPacket(AOPacket packet);
+  void sendPacket(AOPacket packet) override;
 
 private:
   AOApplication *ao_app;
