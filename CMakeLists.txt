@@ -88,6 +88,9 @@ qt_add_executable(AttorneyOnline
   src/lobby.cpp
   src/lobby.h
   src/main.cpp
+  src/network/netconnection.h
+  src/network/tcpconnection.cpp
+  src/network/tcpconnection.h
   src/network/websocketconnection.cpp
   src/network/websocketconnection.h
   src/networkmanager.cpp
