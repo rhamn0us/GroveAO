@@ -155,15 +155,23 @@ void NetworkManager::connect_to_server(ServerInfo server)
   m_last_server = server;
 
   qInfo().noquote() << QObject::tr("Connecting to %1").arg(server.toString());
-  m_connection = new WebSocketConnection(ao_app, this);
+  if (server.protocol == QStringLiteral("tcp"))
+  {
+    // Legacy server without WebSocket support; plain, unencrypted TCP.
+    m_connection = new TcpConnection(this);
+  }
+  else
+  {
+    m_connection = new WebSocketConnection(ao_app, this);
+  }
 
-  connect(m_connection, &WebSocketConnection::connectedToServer, ao_app, &AOApplication::server_connected);
-  connect(m_connection, &WebSocketConnection::disconnectedFromServer, ao_app, &AOApplication::server_disconnected);
-  connect(m_connection, &WebSocketConnection::errorOccurred, this, [this](QString error) {
+  connect(m_connection, &NetConnection::connectedToServer, ao_app, &AOApplication::server_connected);
+  connect(m_connection, &NetConnection::disconnectedFromServer, ao_app, &AOApplication::server_disconnected);
+  connect(m_connection, &NetConnection::errorOccurred, this, [this](QString error) {
     qCritical() << "Connection error:" << error;
     Q_EMIT connection_failed(error);
   });
-  connect(m_connection, &WebSocketConnection::receivedPacket, this, &NetworkManager::handle_server_packet);
+  connect(m_connection, &NetConnection::receivedPacket, this, &NetworkManager::handle_server_packet);
 
   m_connection->connectToServer(server);
 }
