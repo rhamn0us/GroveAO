@@ -486,10 +486,8 @@ void Lobby::list_servers()
     if (i_server.protocol == "tcp")
     {
       treeItem->setText(1, "(Legacy) " + i_server.name);
-      treeItem->setBackground(0, Qt::darkRed);
-      treeItem->setBackground(1, Qt::darkRed);
 
-      QString tooltip = tr("Unable to connect to server. Server is missing WebSocket support.");
+      QString tooltip = tr("Legacy server without WebSocket support. The connection is not encrypted.");
       treeItem->setToolTip(0, tooltip);
       treeItem->setToolTip(1, tooltip);
     }
@@ -519,10 +517,8 @@ void Lobby::list_favorites()
     if (i_server.protocol == "tcp")
     {
       treeItem->setText(1, "(Legacy) " + i_server.name);
-      treeItem->setBackground(0, Qt::darkRed);
-      treeItem->setBackground(1, Qt::darkRed);
 
-      QString tooltip = tr("Unable to connect to server. Server is missing WebSocket support.");
+      QString tooltip = tr("Legacy server without WebSocket support. The connection is not encrypted.");
       treeItem->setToolTip(0, tooltip);
       treeItem->setToolTip(1, tooltip);
     }
