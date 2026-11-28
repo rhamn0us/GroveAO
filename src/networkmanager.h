@@ -2,6 +2,8 @@
 
 #include "aoapplication.h"
 #include "aopacket.h"
+#include "network/netconnection.h"
+#include "network/tcpconnection.h"
 #include "network/websocketconnection.h"
 
 #include <QDnsLookup>
@@ -52,7 +54,7 @@ private:
   AOApplication *ao_app;
   QNetworkAccessManager *http;
 
-  WebSocketConnection *m_connection = nullptr;
+  NetConnection *m_connection = nullptr;
 
   QTimer *heartbeat_timer;
 
