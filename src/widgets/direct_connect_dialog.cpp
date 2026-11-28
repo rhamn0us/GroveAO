@@ -61,9 +61,9 @@ void DirectConnectDialog::onConnectPressed()
     return;
   }
 
-  if (l_url.scheme() != "ws")
+  if (l_url.scheme() != "ws" && l_url.scheme() != "tcp")
   {
-    call_error(tr("Invalid URL scheme. Only ws:// is supported."));
+    call_error(tr("Invalid URL scheme. Only ws:// and tcp:// are supported."));
     return;
   }
 
@@ -75,6 +75,7 @@ void DirectConnectDialog::onConnectPressed()
   ServerInfo l_server;
   l_server.address = l_url.host();
   l_server.port = l_url.port();
+  l_server.protocol = l_url.scheme();
   l_server.name = "Direct Connection";
 
   net_manager->connect_to_server(l_server);
